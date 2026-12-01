@@ -18,7 +18,7 @@ At the start of the scene, call one action on the player object:
   Apply Snappy Preset  — tight, responsive feel;
   Apply Soft Preset    — soft and absorbent;
   Apply Cartoon Preset — pronounced cartoon squash-and-stretch.
-It sets the numbers in the behaviors once. The heavy / bouncy / minimal presets were intentionally left out: these three are enough.
+It sets the numbers in the behaviors once.
 
 3. Behaviors
 ------------
