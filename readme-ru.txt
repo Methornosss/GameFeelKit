@@ -7,7 +7,7 @@ GameFeel Kit (внутреннее имя: GameFeelKit) — процедурны
 1. Подключение
 --------------
 - Откройте проект в GDevelop.
-- Подключите расширение GameFeel Kit (в демо-проекте оно уже встроено).
+- Подключите расширение GameFeel Kit к проекту. Экспортируется только расширение, демо-сцена в поставку не входит.
 - На объекте игрока включите стандартные поведения PlatformerObject и Tween.
 - Добавьте на того же игрока поведения GameFeel Kit: Toon, Jelly, AirLean, GroundBrake, IdleBreath, JuiceFX, ScreenShake и JuiceBusy.
 - В инспекторе у параметров Tween / PlatformerObject укажите имена реальных поведений объекта.
@@ -32,7 +32,6 @@ PopIn — объект появляется маленьким, вскакива
 Blink — StartBlink / StopBlink плюс состояния IsBlinking и Blink time left.
 JuiceFX — процедурная тень (raycast) и пыль при прыжке, приземлении и шагах.
 ScreenShake — Shake, Configure и Zoom punch; амплитуда и длительность настраиваются в инспекторе.
-Shadow — старое поведение; в новых проектах используйте JuiceFX.
 JuiceBusy — общий координатор: Claim / Release, PauseAll / ResumeAll и пресеты.
 
 4. Условия и выражения
@@ -57,14 +56,3 @@ JuiceBusy — общий координатор: Claim / Release, PauseAll / Res
 ----------------------------
 У ScreenShake есть Zoom punch on hard landing (включено по умолчанию), Zoom punch strength (0.06) и Zoom punch duration (0.18).
 Когда Toon ловит жёсткое приземление, он вызывает shake и дополнительно zoom punch. Выключите Zoom punch on hard landing, если нужен только shake.
-
-7. Если вы из Unity
--------------------
-Это аналог «juice» на C#, только без скриптов: состояние лежит в переменных объекта и поведениях, а запуск идёт из событий GDevelop. JuiceBusy работает как простой координатор, чтобы эффекты не перебивали друг друга.
-
-8. Что пока не входит
----------------------
-- Reduce motion — отложен до финального этапа.
-- Пресеты heavy / bouncy / minimal — не добавлялись.
-- Никаких новых объектов, спрайтов и Particle Emitter в расширении нет.
-- Подписи самого расширения на английском; этот файл — русское пояснение.
