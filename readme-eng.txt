@@ -2,7 +2,7 @@ GameFeel Kit — usage guide
 ==========================
 
 GameFeel Kit (internal name: GameFeelKit) is a procedural game feel toolkit for platformers in GDevelop.
-Version 1.6.0. No sprites, Particle Emitter, images or sounds are required: everything is drawn and computed by the extension itself.
+Version 1.7.0. No sprites, Particle Emitter, images or sounds are required: everything is drawn and computed by the extension itself.
 
 1. Setup
 --------
@@ -10,6 +10,7 @@ Version 1.6.0. No sprites, Particle Emitter, images or sounds are required: ever
 - Install the GameFeel Kit extension into the project. Only the extension is exported; the demo scene is not part of the package.
 - Enable the standard PlatformerObject and Tween behaviors on your player object.
 - Add these GameFeel Kit behaviors to the same player: Toon, Jelly, AirLean, GroundBrake, IdleBreath, JuiceFX, ScreenShake and JuiceBusy.
+- Add ReduceMotion to the player when you need an accessibility switch for reduced motion.
 - In the inspector, set the Tween / PlatformerObject behavior parameters to the actual behavior names used on the object.
 - Put all passive surfaces the player walks on and lands on into one object group, for example `Platforms`. Pass this group to `ProbeGround(GroundObjects)`. Surfaces carrying SurfaceBonk belong to their own group: call `Action → SurfaceBonk.React(Character)` for them.
 
@@ -36,13 +37,16 @@ Blink — `Action → Blink.StartBlink(Duration)`, `Action → Blink.StopBlink()
 JuiceFX — works on its own; dust on demand `Action → JuiceFX.Burst(Count, Direction)`.
 ScreenShake — `Action → ScreenShake.Shake(Duration)`, `Action → ScreenShake.Configure(AmplitudeArg)`, `Action → ScreenShake.ZoomPunch(Strength, Duration)`.
 JuiceBusy — `Action → JuiceBusy.Claim(Duration)`, `Action → JuiceBusy.Release()`, `Action → JuiceBusy.PauseAll()`, `Action → JuiceBusy.ResumeAll()`.
+ReduceMotion — `Action → ReduceMotion.Enable()`, `Action → ReduceMotion.Disable()`, `Action → ReduceMotion.SetStrength(Strength)`; states `IsReducedMotion`, `MotionScale`.
 
 4. Conditions and expressions
 -----------------------------
 - Is juice busy — true while the object is occupied by a GameFeel Kit effect.
 - Juice time left — remaining seconds of the shared lock.
 - Are juice effects paused — true while effects are paused.
-All of them look for the JuiceBusy behavior on the given object.
+- Is reduced motion — true while ReduceMotion is active.
+- Motion scale — current motion multiplier: 1 means full motion, 0 means no motion.
+The JuiceBusy checks look for the JuiceBusy behavior on the given object. The ReduceMotion checks look for ReduceMotion.
 
 5. Extension-level actions
 --------------------------
@@ -60,3 +64,23 @@ Zero in a numeric argument means "use the value from the object property".
 ------------------------
 ScreenShake has Zoom punch on hard landing (enabled by default), Zoom punch strength (0.06) and Zoom punch duration (0.18).
 When Toon detects a hard landing, it triggers the shake and additionally a zoom punch.
+
+7. Reduced motion
+-----------------
+ReduceMotion is an accessibility control that scales down every GameFeel Kit effect from one place: squash and stretch, jelly, air lean, ground brake, idle breath, pop-in, dust, camera shake and zoom punch.
+
+- `Enabled` — start the scene with reduced motion on. Default: off.
+- `Strength` — fraction of motion kept while reduced motion is active. 0 removes motion, 1 keeps full motion. Default: 0.25.
+- `Action → ReduceMotion.Enable()` — turn reduced motion on with the configured Strength.
+- `Action → ReduceMotion.Disable()` — turn it off and restore full motion.
+- `Action → ReduceMotion.SetStrength(Strength)` — change Strength at runtime. If reduced motion is active, the new value applies immediately.
+- `IsReducedMotion` — true while reduced motion is active.
+- `MotionScale` — current motion multiplier: 1 means full motion, 0 means no motion.
+
+The behavior stores its state in object variables:
+- `JP_ReduceEnabled` — 1 while reduced motion is on, 0 otherwise.
+- `JP_ReduceAmount` — fraction of motion removed: 0 is full motion, 1 is no motion. A missing variable is treated as 0.
+- `JP_ReduceStrength` — the current Strength value.
+- `JP_ShakeAmplitude` — the base camera shake amplitude saved when the behavior starts.
+
+Set the behavior properties in the inspector, or call the actions from events. No additional objects, sprites or assets are needed.

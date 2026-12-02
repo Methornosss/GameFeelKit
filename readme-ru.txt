@@ -2,7 +2,7 @@ GameFeel Kit — guide / гайд по использованию
 ============================================
 
 GameFeel Kit (внутреннее имя: GameFeelKit) — процедурный набор game feel-эффектов для платформеров в GDevelop.
-Версия 1.6.0. Не требует спрайтов, Particle Emitter, картинок и звуков: всё рисуется и считается самим расширением.
+Версия 1.7.0. Не требует спрайтов, Particle Emitter, картинок и звуков: всё рисуется и считается самим расширением.
 
 1. Подключение
 --------------
@@ -10,6 +10,7 @@ GameFeel Kit (внутреннее имя: GameFeelKit) — процедурны
 - Подключите расширение GameFeel Kit к проекту. Экспортируется только расширение, демо-сцена в поставку не входит.
 - На объекте игрока включите стандартные поведения PlatformerObject и Tween.
 - Добавьте на того же игрока поведения GameFeel Kit: Toon, Jelly, AirLean, GroundBrake, IdleBreath, JuiceFX, ScreenShake и JuiceBusy.
+- Если нужен режим уменьшенного движения, добавьте на игрока ReduceMotion.
 - В инспекторе у параметров Tween / PlatformerObject укажите имена реальных поведений объекта.
 - Соберите все пассивные поверхности, по которым игрок ходит и на которые приземляется, в одну группу объектов, например `Platforms`. Эту группу передавайте в `ProbeGround(GroundObjects)`. Поверхности с поведением SurfaceBonk оставьте отдельной группой: для них вызывайте `Action → SurfaceBonk.React(Character)`.
 
@@ -36,16 +37,19 @@ Blink — `Action → Blink.StartBlink(Duration)`, `Action → Blink.StopBlink()
 JuiceFX — работает само; пыль по требованию `Action → JuiceFX.Burst(Count, Direction)`.
 ScreenShake — `Action → ScreenShake.Shake(Duration)`, `Action → ScreenShake.Configure(AmplitudeArg)`, `Action → ScreenShake.ZoomPunch(Strength, Duration)`.
 JuiceBusy — `Action → JuiceBusy.Claim(Duration)`, `Action → JuiceBusy.Release()`, `Action → JuiceBusy.PauseAll()`, `Action → JuiceBusy.ResumeAll()`.
+ReduceMotion — `Action → ReduceMotion.Enable()`, `Action → ReduceMotion.Disable()`, `Action → ReduceMotion.SetStrength(Strength)`; состояния `IsReducedMotion`, `MotionScale`.
 
 4. Условия и выражения
 ----------------------
 - Is juice busy — true, пока объект занят эффектом GameFeel Kit.
 - Juice time left — сколько секунд ещё держится блокировка.
 - Are juice effects paused — true, пока эффекты на паузе.
-Все ищут поведение JuiceBusy на переданном объекте.
+- Is reduced motion — true, пока уменьшенное движение включено.
+- Motion scale — текущий множитель движения: 1 — полное движение, 0 — без движения.
+Проверки JuiceBusy ищут поведение JuiceBusy на переданном объекте. Проверки ReduceMotion ищут ReduceMotion.
 
 5. Ручные действия уровня расширения
--------------------------------------
+------------------------------------
 Те же вызовы доступны сразу на объекте, без выбора поведения:
 - ToonSquash(Strength, Duration) — принудительный squash/stretch.
 - JellyKick(Strength) — дрожание по требованию.
@@ -60,3 +64,23 @@ JuiceBusy — `Action → JuiceBusy.Claim(Duration)`, `Action → JuiceBusy.Rele
 ----------------------------
 У ScreenShake есть Zoom punch on hard landing (включено по умолчанию), Zoom punch strength (0.06) и Zoom punch duration (0.18).
 Когда Toon ловит жёсткое приземление, он вызывает shake и дополнительно zoom punch.
+
+7. Уменьшенное движение
+-----------------------
+ReduceMotion — это настройка доступности, которая из одного места уменьшает все эффекты GameFeel Kit: squash и stretch, jelly, air lean, ground brake, idle breath, pop-in, пыль, тряску камеры и zoom punch.
+
+- `Enabled` — включать уменьшенное движение при старте сцены. По умолчанию выключено.
+- `Strength` — доля сохраняемого движения, пока режим включён. 0 — убрать движение, 1 — оставить полное. По умолчанию 0.25.
+- `Action → ReduceMotion.Enable()` — включить уменьшенное движение с заданным Strength.
+- `Action → ReduceMotion.Disable()` — выключить режим и вернуть полное движение.
+- `Action → ReduceMotion.SetStrength(Strength)` — изменить Strength во время игры. Если режим включён, новое значение применяется сразу.
+- `IsReducedMotion` — true, пока уменьшенное движение включено.
+- `MotionScale` — текущий множитель движения: 1 — полное движение, 0 — без движения.
+
+Состояние хранится в переменных объекта:
+- `JP_ReduceEnabled` — 1, пока режим включён, иначе 0.
+- `JP_ReduceAmount` — доля убранного движения: 0 — полное движение, 1 — без движения. Если переменной нет, она считается равной 0.
+- `JP_ReduceStrength` — текущее значение Strength.
+- `JP_ShakeAmplitude` — базовая амплитуда тряски камеры, сохранённая при старте поведения.
+
+Свойства задаются в инспекторе, действия вызываются из событий. Дополнительные объекты, спрайты и ассеты не нужны.
