@@ -8,6 +8,7 @@ JellyMotion — процедурный набор game feel-эффектов д�
 --------------
 - Откройте проект в GDevelop.
 - Подключите расширение JellyMotion к проекту. Экспортируется только расширение, демо-сцена в поставку не входит.
+- Установите расширение Camera shake (CameraShake) из магазина расширений GDevelop. Оно нужно для ScreenShake, жёстких приземлений Toon и ReduceMotion.
 - На объекте игрока включите стандартные поведения PlatformerObject и Tween.
 - Добавьте на того же игрока поведения JellyMotion: Toon, Jelly, AirLean, GroundBrake, IdleBreath, JuiceFX, ScreenShake и JuiceBusy.
 - Если нужен режим уменьшенного движения, добавьте на игрока ReduceMotion.

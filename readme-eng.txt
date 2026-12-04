@@ -8,6 +8,7 @@ Version 1.7.0. No sprites, Particle Emitter, images or sounds are required: ever
 --------
 - Open your project in GDevelop.
 - Install the JellyMotion extension into the project. Only the extension is exported; the demo scene is not part of the package.
+- Install the Camera shake extension (CameraShake) from the GDevelop extension store. ScreenShake, Toon hard landings and ReduceMotion use it for camera shake.
 - Enable the standard PlatformerObject and Tween behaviors on your player object.
 - Add these JellyMotion behaviors to the same player: Toon, Jelly, AirLean, GroundBrake, IdleBreath, JuiceFX, ScreenShake and JuiceBusy.
 - Add ReduceMotion to the player when you need an accessibility switch for reduced motion.
